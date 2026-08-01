@@ -1,0 +1,31 @@
+{
+  //uri: (String) This is used instead of path if you are working with remote filesystems, virtual workspaces, or specific extensions (e.g., vscode-remote://... or file:///E:/code/...). You generally use either path or uri, not both.
+
+  "folders": [
+    {
+      "path": "D:/F0X1M_My_Code",
+      "name": "🚀 Full Workshop",
+    },
+    {
+      "path": "D:/F0X1M_My_Code/.notes/Notes",
+      "name": "📁 Global-Notes",
+    },
+    {
+      "path": ".notes",
+      "name": "📁 Local-Notes",
+    },
+    {
+      "path": ".",
+      "name": "ORG-DIR",
+    },
+    {
+      "path": "backend",
+      "name": "⚙️ BACK-END",
+    },
+    {
+      "path": "frontend",
+      "name": "🎨 FRONT-END",
+    },
+  ],
+  "settings": {},
+}

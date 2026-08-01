@@ -1,0 +1,195 @@
+{
+  // ==========================================================
+  // VS Code Tasks Configuration
+  // Project : F0X1M_My_Sweets
+  // Purpose : Development automation for Frontend & Backend
+  // ==========================================================
+
+  "version": "2.0.0",
+
+  "tasks": [
+    // ======================================================
+    // Development Tasks
+    // ======================================================
+
+    {
+      "label": "start-frontend",
+      "detail": "Start Next.js development server",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": {
+        "cwd": "${workspaceFolder:ORG-DIR}/frontend"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "group": "servers",
+        "panel": "dedicated",
+        "reveal": "always",
+        "focus": false,
+        "clear": false
+      }
+    },
+
+    {
+      "label": "start-backend",
+      "detail": "Start Express development server",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": {
+        "cwd": "${workspaceFolder:ORG-DIR}/backend"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "group": "servers",
+        "panel": "dedicated",
+        "reveal": "always",
+        "focus": false,
+        "clear": false
+      }
+    },
+
+    {
+      "label": "start-dev",
+      "detail": "Start frontend and backend",
+      "dependsOn": ["start-backend", "start-frontend"],
+      "dependsOrder": "parallel"
+    },
+
+    // ======================================================
+    // Build Tasks
+    // ======================================================
+
+    {
+      "label": "build-frontend",
+      "detail": "Build Next.js production bundle",
+      "type": "shell",
+      "command": "npm run build",
+      "options": {
+        "cwd": "${workspaceFolder:ORG-DIR}/frontend"
+      }
+    },
+
+    {
+      "label": "build-backend",
+      "detail": "Build backend TypeScript",
+      "type": "shell",
+      "command": "npm run build",
+      "options": {
+        "cwd": "${workspaceFolder:ORG-DIR}/backend"
+      }
+    },
+
+    {
+      "label": "build",
+      "detail": "Build frontend and backend",
+      "dependsOn": ["build-backend", "build-frontend"],
+      "dependsOrder": "parallel"
+    },
+
+    // ======================================================
+    // Installation Tasks
+    // ======================================================
+
+    {
+      "label": "install-frontend",
+      "detail": "Install frontend dependencies",
+      "type": "shell",
+      "command": "npm install",
+      "options": {
+        "cwd": "${workspaceFolder:ORG-DIR}/frontend"
+      }
+    },
+
+    {
+      "label": "install-backend",
+      "detail": "Install backend dependencies",
+      "type": "shell",
+      "command": "npm install",
+      "options": {
+        "cwd": "${workspaceFolder:ORG-DIR}/backend"
+      }
+    },
+
+    {
+      "label": "install",
+      "detail": "Install all project dependencies",
+      "dependsOn": ["install-backend", "install-frontend"],
+      "dependsOrder": "parallel"
+    },
+
+    // ======================================================
+    // Cleaning Tasks
+    // ======================================================
+
+    {
+      "label": "clean-cache",
+      "detail": "Delete Next.js build cache",
+      "type": "shell",
+      "command": "if (Test-Path 'frontend/.next') { Remove-Item 'frontend/.next' -Recurse -Force }",
+      "options": {
+        "cwd": "${workspaceFolder:ORG-DIR}"
+      }
+    },
+
+    {
+      "label": "clean-dependencies",
+      "detail": "Delete frontend/backend node_modules",
+      "type": "shell",
+      "command": "if (Test-Path 'frontend/node_modules') { Remove-Item 'frontend/node_modules' -Recurse -Force }; if (Test-Path 'backend/node_modules') { Remove-Item 'backend/node_modules' -Recurse -Force }",
+      "options": {
+        "cwd": "${workspaceFolder:ORG-DIR}"
+      }
+    },
+
+    {
+      "label": "clean-all",
+      "detail": "Delete cache and dependencies",
+      "dependsOn": ["clean-cache", "clean-dependencies"],
+      "dependsOrder": "parallel"
+    },
+
+    // ======================================================
+    // Stop Tasks
+    // ======================================================
+    // Assumes:
+    //! Frontend -> Port 3000
+    //! Backend  -> Port 5000
+    // Install once:
+    // npm install -D kill-port
+    // ======================================================
+
+    {
+      "label": "stop-frontend",
+      "detail": "Stop frontend server",
+      "type": "shell",
+      "command": "npx kill-port 3000"
+    },
+
+    {
+      "label": "stop-backend",
+      "detail": "Stop backend server",
+      "type": "shell",
+      "command": "npx kill-port 5000"
+    },
+
+    {
+      "label": "stop-dev",
+      "detail": "Stop frontend and backend",
+      "dependsOn": ["stop-backend", "stop-frontend"],
+      "dependsOrder": "parallel"
+    },
+
+    // ======================================================
+    // Utility Tasks
+    // ======================================================
+
+    {
+      "label": "restart",
+      "detail": "Stop → Clean Cache → Start",
+      "dependsOn": ["stop-dev", "clean-cache", "start-dev"],
+      "dependsOrder": "sequence"
+    }
+  ]
+}
